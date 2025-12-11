@@ -3,7 +3,7 @@ from typing import NamedTuple
 MONTHS_IN_YEAR = 12
 
 
-class Finances(NamedTuple):
+class CalculateFinancesResult(NamedTuple):
     yearly_salary: float
     monthly_tax: float
     yearly_tax: float
@@ -13,20 +13,23 @@ class Finances(NamedTuple):
 
 def calculate_finances(
     monthly_income: float, tax_rate: float, currency: str
-) -> Finances:
+) -> CalculateFinancesResult:
     yearly_salary = monthly_income * MONTHS_IN_YEAR
     monthly_tax = monthly_income * (tax_rate / 100)
     yearly_tax = monthly_tax * MONTHS_IN_YEAR
     monthly_net_income = monthly_income - monthly_tax
     yearly_net_income = yearly_salary - yearly_tax
 
-    return Finances(
+    return CalculateFinancesResult(
         yearly_salary, monthly_tax, yearly_tax, monthly_net_income, yearly_net_income
     )
 
 
 def print_finances(
-    monthly_income: float, tax_rate: float, currency: str, finances: Finances
+    monthly_income: float,
+    tax_rate: float,
+    currency: str,
+    finances: CalculateFinancesResult,
 ) -> None:
     print("--------------------------------")
     print(f"Monthly income: {currency}{monthly_income:,.2f}")
