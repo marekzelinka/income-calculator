@@ -4,7 +4,7 @@ from format_currency import format_currency
 from pyinputplus import inputChoice, inputFloat
 
 
-class CalculateFinancesResult(NamedTuple):
+class FinancialsResult(NamedTuple):
     yearly_salary: float
     monthly_tax: float
     yearly_tax: float
@@ -13,27 +13,27 @@ class CalculateFinancesResult(NamedTuple):
 
 
 MONTHS_IN_YEAR = 12
+CURRENCY_CODES = ["USD", "EUR", "JPY"]
 
 
-def calculate_finances(
-    monthly_income: float, tax_rate: float
-) -> CalculateFinancesResult:
+def calculate_finances(monthly_income: float, tax_rate: float) -> FinancialsResult:
     yearly_salary = monthly_income * MONTHS_IN_YEAR
     monthly_tax = monthly_income * (tax_rate / 100)
     yearly_tax = monthly_tax * MONTHS_IN_YEAR
     monthly_net_income = monthly_income - monthly_tax
     yearly_net_income = yearly_salary - yearly_tax
 
-    return CalculateFinancesResult(
+    return FinancialsResult(
         yearly_salary, monthly_tax, yearly_tax, monthly_net_income, yearly_net_income
     )
 
 
-def print_finances(
+def print_financial_results(
+    finances: FinancialsResult,
+    *,
     monthly_income: float,
     tax_rate: float,
     currency_code: str,
-    finances: CalculateFinancesResult,
 ) -> None:
     print(
         f"Monthly income: {format_currency(monthly_income, currency_code=currency_code)}"
@@ -56,9 +56,6 @@ def print_finances(
     )
 
 
-CURRENCY_CODES = ["USD", "EUR", "JPY"]
-
-
 def main() -> None:
     # Gether user input
     currency_code = inputChoice(
@@ -70,10 +67,13 @@ def main() -> None:
     print()
 
     # Calculate finances
-    finances = calculate_finances(monthly_income, tax_rate)
+    financial_results = calculate_finances(monthly_income, tax_rate)
     # Print finances
-    print_finances(
-        monthly_income, tax_rate, currency_code=currency_code, finances=finances
+    print_financial_results(
+        financial_results,
+        monthly_income=monthly_income,
+        tax_rate=tax_rate,
+        currency_code=currency_code,
     )
 
 
