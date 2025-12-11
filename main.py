@@ -1,3 +1,4 @@
+from enum import StrEnum
 from typing import NamedTuple
 
 from format_currency import format_currency
@@ -13,7 +14,6 @@ class FinancialsResult(NamedTuple):
 
 
 MONTHS_IN_YEAR = 12
-CURRENCY_CODES = ["USD", "EUR", "JPY"]
 
 
 def calculate_finances(monthly_income: float, tax_rate: float) -> FinancialsResult:
@@ -28,12 +28,18 @@ def calculate_finances(monthly_income: float, tax_rate: float) -> FinancialsResu
     )
 
 
+class CurrencyCode(StrEnum):
+    USD = "USD"
+    EUR = "EUR"
+    JPY = "JPY"
+
+
 def print_financial_results(
     finances: FinancialsResult,
     *,
     monthly_income: float,
     tax_rate: float,
-    currency_code: str,
+    currency_code: CurrencyCode,
 ) -> None:
     print(
         f"Monthly income: {format_currency(monthly_income, currency_code=currency_code)}"
@@ -58,8 +64,8 @@ def print_financial_results(
 
 def main() -> None:
     # Gether user input
-    currency_code = inputChoice(
-        CURRENCY_CODES, prompt=f"Select your currency ({', '.join(CURRENCY_CODES)}): "
+    currency_code: CurrencyCode = inputChoice(
+        list(CurrencyCode), prompt=f"Select your currency ({', '.join(CurrencyCode)}): "
     )
     monthly_income = inputFloat("Enter your monthly income: ", greaterThan=0)
     tax_rate = inputFloat("Enter your tax rate (%): ", greaterThan=0)
