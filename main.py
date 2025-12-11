@@ -1,6 +1,6 @@
 from typing import NamedTuple
 
-MONTHS_IN_YEAR = 12
+from format_currency import format_currency
 
 
 class CalculateFinancesResult(NamedTuple):
@@ -9,6 +9,9 @@ class CalculateFinancesResult(NamedTuple):
     yearly_tax: float
     monthly_net_income: float
     yearly_net_income: float
+
+
+MONTHS_IN_YEAR = 12
 
 
 def calculate_finances(
@@ -31,22 +34,32 @@ def print_finances(
     currency: str,
     finances: CalculateFinancesResult,
 ) -> None:
-    print("--------------------------------")
-    print(f"Monthly income: {currency}{monthly_income:,.2f}")
+    print(f"Monthly income: {format_currency(monthly_income, currency_code=currency)}")
     print(f"Tax rate: {tax_rate:,.0f}%")
-    print(f"Monthly tax: {currency}{finances.monthly_tax:,.2f}")
-    print(f"Monthly net income: {currency}{finances.monthly_net_income:,.2f}")
-    print(f"Yearly salary: {currency}{finances.yearly_salary:,.2f}")
-    print(f"Yearly tax paid: {currency}{finances.yearly_tax:,.2f}")
-    print(f"Yearly net income: {currency}{finances.yearly_net_income:,.2f}")
-    print("--------------------------------")
+    print(
+        f"Monthly tax: {format_currency(finances.monthly_tax, currency_code=currency)}"
+    )
+    print(
+        f"Monthly net income: {format_currency(finances.monthly_net_income, currency_code=currency)}"
+    )
+    print(
+        f"Yearly salary: {format_currency(finances.yearly_salary, currency_code=currency)}"
+    )
+    print(
+        f"Yearly tax paid: {format_currency(finances.yearly_tax, currency_code=currency)}"
+    )
+    print(
+        f"Yearly net income: {format_currency(finances.yearly_net_income, currency_code=currency)}"
+    )
 
 
 def main() -> None:
     # Gether user input
     monthly_income = float(input("Enter your monthly income: "))
     tax_rate = float(input("Enter your tax rate (%): "))
-    currency = "KR"
+    currency = "USD"
+
+    print()
 
     # Calculate finances
     finances = calculate_finances(monthly_income, tax_rate, currency=currency)

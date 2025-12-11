@@ -3,9 +3,21 @@ revision = 3
 requires-python = ">=3.14"
 
 [[package]]
+name = "format-currency"
+version = "0.0.10"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/3d/18/ee5527f52565bd79f3111e7fac7fbfe384f5b9bf909431814c2dc0457815/format_currency-0.0.10.tar.gz", hash = "sha256:15f01e5aaecf7c636815911cf0cbab0b117c8a6bd992d61a666f5e038cce32d9", size = 169740, upload-time = "2024-07-27T12:11:34.41Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/94/cb/788941330c524422c87583121b0d589636a982fad0685f9f3b7c7588c2f4/format_currency-0.0.10-py3-none-any.whl", hash = "sha256:eedecf0b2c4d21b2435eff3eed95658160d0602c444f921dd22ce4bfab7735c7", size = 167894, upload-time = "2024-07-27T12:11:36.627Z" },
+]
+
+[[package]]
 name = "income-calculator"
 version = "0.1.0"
 source = { virtual = "." }
+dependencies = [
+    { name = "format-currency" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -14,6 +26,7 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [{ name = "format-currency", specifier = ">=0.0.10" }]
 
 [package.metadata.requires-dev]
 dev = [
