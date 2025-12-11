@@ -1,6 +1,7 @@
 from typing import NamedTuple
 
 from format_currency import format_currency
+from pyinputplus import inputChoice, inputFloat
 
 
 class CalculateFinancesResult(NamedTuple):
@@ -15,7 +16,7 @@ MONTHS_IN_YEAR = 12
 
 
 def calculate_finances(
-    monthly_income: float, tax_rate: float, currency: str
+    monthly_income: float, tax_rate: float
 ) -> CalculateFinancesResult:
     yearly_salary = monthly_income * MONTHS_IN_YEAR
     monthly_tax = monthly_income * (tax_rate / 100)
@@ -31,40 +32,49 @@ def calculate_finances(
 def print_finances(
     monthly_income: float,
     tax_rate: float,
-    currency: str,
+    currency_code: str,
     finances: CalculateFinancesResult,
 ) -> None:
-    print(f"Monthly income: {format_currency(monthly_income, currency_code=currency)}")
+    print(
+        f"Monthly income: {format_currency(monthly_income, currency_code=currency_code)}"
+    )
     print(f"Tax rate: {tax_rate:,.0f}%")
     print(
-        f"Monthly tax: {format_currency(finances.monthly_tax, currency_code=currency)}"
+        f"Monthly tax: {format_currency(finances.monthly_tax, currency_code=currency_code)}"
     )
     print(
-        f"Monthly net income: {format_currency(finances.monthly_net_income, currency_code=currency)}"
+        f"Monthly net income: {format_currency(finances.monthly_net_income, currency_code=currency_code)}"
     )
     print(
-        f"Yearly salary: {format_currency(finances.yearly_salary, currency_code=currency)}"
+        f"Yearly salary: {format_currency(finances.yearly_salary, currency_code=currency_code)}"
     )
     print(
-        f"Yearly tax paid: {format_currency(finances.yearly_tax, currency_code=currency)}"
+        f"Yearly tax paid: {format_currency(finances.yearly_tax, currency_code=currency_code)}"
     )
     print(
-        f"Yearly net income: {format_currency(finances.yearly_net_income, currency_code=currency)}"
+        f"Yearly net income: {format_currency(finances.yearly_net_income, currency_code=currency_code)}"
     )
+
+
+CURRENCY_CODES = ["USD", "EUR", "JPY"]
 
 
 def main() -> None:
     # Gether user input
-    monthly_income = float(input("Enter your monthly income: "))
-    tax_rate = float(input("Enter your tax rate (%): "))
-    currency = "USD"
+    currency_code = inputChoice(
+        CURRENCY_CODES, prompt=f"Select your currency ({', '.join(CURRENCY_CODES)}): "
+    )
+    monthly_income = inputFloat("Enter your monthly income: ", greaterThan=0)
+    tax_rate = inputFloat("Enter your tax rate (%): ", greaterThan=0)
 
     print()
 
     # Calculate finances
-    finances = calculate_finances(monthly_income, tax_rate, currency=currency)
+    finances = calculate_finances(monthly_income, tax_rate)
     # Print finances
-    print_finances(monthly_income, tax_rate, currency=currency, finances=finances)
+    print_finances(
+        monthly_income, tax_rate, currency_code=currency_code, finances=finances
+    )
 
 
 if __name__ == "__main__":
